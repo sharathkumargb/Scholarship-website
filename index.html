@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>ScholarPath | Scholarship Eligibility Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">S</span><span>Scholar<span class="brand-light">Path</span><small>STUDENT SCHOLARSHIP PORTAL</small></span></a>
+  <nav><a class="active" href="#checker">Eligibility checker</a><a href="#explore">Explore scholarships</a><a href="#guide">How it works</a></nav>
+  <a class="nav-cta" href="#checker">Check eligibility <span>↗</span></a>
+  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> YOUR NEXT OPPORTUNITY STARTS HERE</div>
+    <h1>Find the support<br>to <em>go further.</em></h1>
+    <p>A simple way to discover scholarship opportunities that may match your education, category and family income.</p>
+    <div class="hero-actions"><a class="primary-btn" href="#checker">Check my eligibility <span>→</span></a><a class="text-link" href="#explore">Browse opportunities <span>↗</span></a></div>
+    <div class="trust-row"><div class="avatars"><b>✓</b><b>₹</b><b>✦</b></div><span>Clear criteria. Better decisions.<br><strong>Made for students in India.</strong></span></div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="art-card main-card"><div class="card-top"><span class="mini-label">YOUR FUTURE, FUNDED</span><span class="spark">✦</span></div><div class="cap">🎓</div><h3>Every step<br>counts.</h3><p>Explore possibilities<br>for your education.</p><div class="progress"><i></i></div><div class="progress-note"><span>Discover opportunities</span><b>01 / 03</b></div></div>
+    <div class="floating-tag tag-one">✦ &nbsp; Find your fit</div><div class="floating-tag tag-two">₹ &nbsp; Financial support</div>
+    <div class="dot-grid"></div>
+  </div>
+</section>
+<section class="stats">
+  <div><strong>01</strong><span>Complete your profile</span></div><div><strong>02</strong><span>Match with criteria</span></div><div><strong>03</strong><span>Verify & apply officially</span></div>
+</section>
+<section class="section checker-section" id="checker">
+  <div class="section-heading"><div><div class="eyebrow dark">PERSONALISED SCHOLARSHIP DISCOVERY</div><h2>Let's find your <em>opportunities.</em></h2><p>Enter your details to compare them with the sample eligibility criteria in this portal.</p></div><div class="secure-note">⌑ &nbsp; Your details stay in this browser</div></div>
+  <div class="checker-layout">
+    <form id="eligibilityForm" class="form-card">
+      <div class="form-title"><span class="step">01</span><div><h3>Student profile</h3><p>Tell us a little about your education.</p></div></div>
+      <div class="field-grid">
+        <label>Current education level<select id="level" required><option value="">Select level</option><option value="school">School</option><option value="puc">PUC / Class 11–12</option><option value="ug">Undergraduate / Degree</option><option value="pg">Postgraduate</option><option value="diploma">Diploma</option></select></label>
+        <label>Current year<select id="year"><option value="">Select year</option><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option><option value="5">5th year</option></select></label>
+        <label>State / UT<select id="state"><option value="">Select state</option><option>Karnataka</option><option>Andhra Pradesh</option><option>Telangana</option><option>Tamil Nadu</option><option>Kerala</option><option>Maharashtra</option><option>Other</option></select></label>
+        <label>Social category<select id="category"><option value="">Prefer not to say</option><option value="general">General</option><option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option><option value="minority">Minority</option><option value="other">Other</option></select></label>
+        <label>Annual family income <span class="hint">(₹)</span><input id="income" type="number" min="0" max="100000000" placeholder="e.g. 250000" required></label>
+        <label>Previous year result <span class="hint">(percentage)</span><input id="marks" type="number" min="0" max="100" step="0.01" placeholder="e.g. 78.5"></label>
+      </div>
+      <div class="form-footer"><span>Fields marked required must be completed.</span><button class="primary-btn" type="submit">Find matching scholarships <span>→</span></button></div>
+    </form>
+    <aside class="side-note"><div class="note-icon">✦</div><h3>Not sure where to start?</h3><p>Start with your current course, income and category. You can update your details anytime and check again.</p><div class="note-divider"></div><div class="note-line"><span>✓</span> No account required</div><div class="note-line"><span>✓</span> Instant sample matching</div><div class="note-line"><span>✓</span> Easy-to-read criteria</div><small>This tool provides guidance only. Final eligibility is decided by the official scholarship authority.</small></aside>
+  </div>
+  <div id="results" class="results" hidden><div class="results-head"><div><div class="eyebrow dark">YOUR MATCH REPORT</div><h3 id="resultTitle">Potential matches</h3><p id="resultSummary"></p></div><button id="resetBtn" class="outline-btn">Edit profile ↗</button></div><div id="resultList" class="result-grid"></div></div>
+</section>
+<section class="section explore-section" id="explore">
+  <div class="section-heading"><div><div class="eyebrow dark">DISCOVER & COMPARE</div><h2>Explore <em>opportunities.</em></h2><p>Browse example scholarship categories and understand the kind of criteria to look for.</p></div><div class="search-wrap">⌕ <input id="searchInput" placeholder="Search scholarships..." aria-label="Search scholarships"></div></div>
+  <div class="filters"><button class="filter active" data-filter="all">All opportunities</button><button class="filter" data-filter="merit">Merit-based</button><button class="filter" data-filter="need">Need-based</button><button class="filter" data-filter="category">Category-based</button><button class="filter" data-filter="state">State schemes</button></div>
+  <div id="scholarshipGrid" class="scholarship-grid"></div>
+  <p class="catalog-note">The cards below are illustrative examples for demonstrating the checker. They are not live application listings and do not represent confirmed current schemes, award amounts or deadlines.</p>
+</section>
+<section class="guide-section" id="guide"><div class="section"><div class="eyebrow">A CLEARER WAY FORWARD</div><h2>Three steps. <em>More clarity.</em></h2><div class="steps"><article><span>01</span><div class="step-icon">◎</div><h3>Share your profile</h3><p>Enter your course, study year, income and other basic details.</p></article><article><span>02</span><div class="step-icon">⌕</div><h3>Review possible matches</h3><p>See which sample criteria align with the details you entered.</p></article><article><span>03</span><div class="step-icon">↗</div><h3>Verify before applying</h3><p>Check the official portal for current rules, documents and dates.</p></article></div></div></section>
+<section class="disclaimer section"><div class="disclaimer-icon">i</div><div><h3>Important information</h3><p>ScholarPath is an independent educational demonstration website, not a government website and not affiliated with NSP, SSP or any scholarship authority. Results are indicative only. Scheme rules, income limits, marks requirements, dates and funding can change. Always verify details on the relevant official government or institution portal before sharing documents or applying.</p></div></section>
+</main>
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span>Scholar<span class="brand-light">Path</span><small>STUDENT SCHOLARSHIP PORTAL</small></span></a><span>Helping students make informed next steps.</span><span>© 2026 ScholarPath · Demo project</span></footer>
+<script src="app.js"></script>
+</body></html>
